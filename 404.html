@@ -648,6 +648,163 @@ window.PORTFOLIO = {
         "dwgIn": "GD&T drawing of the baseplate inside face",
         "cam": "CAM toolpath animation of the baseplate being milled"
       }
+    },
+    {
+      "order": 8,
+      "slug": "spicerack",
+      "title": "Automatic Spice Rack",
+      "oneLiner": "Press a button and a six-jar carousel turns your spice to the front and lifts it up to your hand.",
+      "primaryCategory": "Mechanical Systems",
+      "categories": "Mechanical Systems, Product Design, Engineering Analysis",
+      "summary": "In Spring 2025, for Mechanical Engineering Design (ME 154) at SJSU, my team of five built a spice rack that brings the spice to you. Press a button, the carousel turns the right jar to the front, and a crank-slider pushes it up 2 inches so you can grab it. I owned the two parts that make it move: the crank-slider mechanism and the control logic that runs it.",
+      "roleFact": "Crank-slider mechanism and control logic, team of 5",
+      "tools": "SolidWorks, Linkage Synthesis, Kinetic Analysis, Stress Analysis, MicroPython, Raspberry Pi Pico, Prototyping",
+      "manufacturingMethod": "3D-printed PETG and PLA",
+      "heroImageLabel": "Spice rack render",
+      "heroImage": "/img/363e25772958.webp",
+      "heroImageAlt": "Render of the automatic spice rack with six red and black jars on a carousel",
+      "galleryLabels": "",
+      "spProblem": "Digging through a cabinet for one spice while something is on the stove is a pain. Our goal was a countertop rack that holds six jars and hands you the one you want with a single button press.",
+      "spIdea": "The team went with a carousel: six jars spaced 60° apart, turned by a stepper motor so the right jar comes to the front. Getting that jar up to your hand was my job. I picked a crank-slider. A second stepper spins a crank, and the linkage turns that rotation into a straight push up through the bottom of the jar holder.",
+      "spSize": "I wanted a 2 in lift, so the crank radius had to be 1 in, since the stroke is twice the radius. From there I used linkage synthesis to size the connecting rod at 1.4 in and checked the slider position by hand. Then I modeled it in SolidWorks: crank, connecting rod, push rod, and a slider guide that keeps the push rod going straight up instead of drifting sideways.",
+      "spForce": "Next question: how much does the motor have to push, and will the crank hold up? At 8 RPM lifting a jar of about 4 oz, I worked out the slider force and found it needs about 7 lbf·in of torque at the crank. For a 3D-printed PETG crank, bending stress came out around 8 psi against a 7,000 psi yield strength, and deflection was basically zero. Strength was never going to be the problem. Motion was.",
+      "spLogic": "I also wrote the control logic. It runs in MicroPython on a Raspberry Pi Pico, with a stepper driver for each motor and one button per jar. When you press a button:\n• The push rod drops down out of the way.\n• The carousel turns to that jar, taking the shorter way around.\n• After a short pause, the crank lifts the jar up to you.\nThe code remembers which jar is in front, so it always knows how far to turn. An LED shows when it's busy.",
+      "spIter": "The first prototype showed me where the real work was. The push rod didn't return reliably every cycle, and when it stuck, the next jar couldn't lift. So I kept going: redesigning and reprinting the push rod and guide, testing, and tweaking the timing in the code until the rod and the carousel worked together.",
+      "spFinal": "After many iterations, the redesigned push rod worked as intended: press a button, the carousel turns, and your spice rises up to you. The whole rack is about 9.8 in tall and 11.4 in wide, small enough for a countertop. If I took it further, I'd tighten up the carousel positioning, since the stepper can sometimes stop a few degrees off.",
+      "spLearn": "• The math said the crank was strong enough by a mile. The real problems were clearance, friction and alignment, and I only found them by building and testing.\n• The mechanism and the code have to agree. The timing in the logic and the geometry of the linkage depend on each other, or the jar never shows up.",
+      "sections": [
+        {
+          "h": "The problem",
+          "blocks": [
+            {
+              "t": "spProblem"
+            }
+          ]
+        },
+        {
+          "h": "The idea",
+          "blocks": [
+            {
+              "t": "spIdea"
+            },
+            {
+              "img": [
+                "sketchRack",
+                "sketchCrank"
+              ],
+              "w": 600
+            }
+          ]
+        },
+        {
+          "h": "Sizing the crank-slider",
+          "blocks": [
+            {
+              "t": "spSize"
+            },
+            {
+              "img": [
+                "graph",
+                "cadCrank"
+              ],
+              "w": 600
+            }
+          ]
+        },
+        {
+          "h": "Force and stress",
+          "blocks": [
+            {
+              "t": "spForce"
+            },
+            {
+              "img": [
+                "kinetic",
+                "stress"
+              ],
+              "w": 500
+            }
+          ]
+        },
+        {
+          "h": "The control logic",
+          "blocks": [
+            {
+              "t": "spLogic"
+            },
+            {
+              "img": [
+                "wiring"
+              ],
+              "w": 380
+            }
+          ]
+        },
+        {
+          "h": "Prototyping",
+          "blocks": [
+            {
+              "t": "spIter"
+            },
+            {
+              "img": [
+                "proto",
+                "build"
+              ],
+              "w": 560
+            }
+          ]
+        },
+        {
+          "h": "Final product",
+          "blocks": [
+            {
+              "img": [
+                "final",
+                "exploded"
+              ],
+              "w": 560
+            },
+            {
+              "t": "spFinal"
+            }
+          ]
+        },
+        {
+          "h": "What I learned",
+          "blocks": [
+            {
+              "t": "spLearn"
+            }
+          ]
+        }
+      ],
+      "chapterImages": {
+        "sketchRack": "/img/2c446bd9d97d.webp",
+        "sketchCrank": "/img/a8e854ce346a.webp",
+        "graph": "/img/ee268bc12160.webp",
+        "cadCrank": "/img/4736da3ff26c.webp",
+        "kinetic": "/img/bd4316fb3ef0.webp",
+        "stress": "/img/6f10e6c6aa78.webp",
+        "wiring": "/img/42b9d30826d1.webp",
+        "proto": "/img/44785c994767.webp",
+        "build": "/img/80d76d97fd28.webp",
+        "final": "/img/cc2d6a76808a.webp",
+        "exploded": "/img/5c24015c5df5.webp"
+      },
+      "chapterImageAlts": {
+        "sketchRack": "Sketch of the six-jar carousel turning on a motor",
+        "sketchCrank": "Sketch of the crank-slider pushing a jar up out of its holder",
+        "graph": "Hand calculation sizing the crank radius at 1 in and the connecting rod at 1.4 in",
+        "cadCrank": "SolidWorks model of the crank-slider with its stepper motor and slider guide",
+        "kinetic": "Hand calculation of the slider force and the 6.96 lbf·in crank torque",
+        "stress": "Hand calculation of bending stress and deflection in the PETG crank",
+        "wiring": "Breadboard with the Raspberry Pi Pico, stepper drivers and buttons",
+        "proto": "Prototype on the bench with a jar lifted by the push rod",
+        "build": "Spice rack partly assembled during testing",
+        "final": "Finished automatic spice rack with six jars",
+        "exploded": "Exploded view of the spice rack assembly"
+      }
     }
   ]
 };
